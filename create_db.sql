@@ -1,0 +1,21 @@
+CREATE DATABASE IF NOT EXISTS flask_ecommerce;
+USE flask_ecommerce;
+
+CREATE TABLE IF NOT EXISTS user (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS product (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  price DECIMAL(10,2) NOT NULL
+);
+
+INSERT INTO product (name, price) VALUES
+('Laptop', 120000.00),
+('Headphones', 15000.00),
+('Smartphone', 85000.00);

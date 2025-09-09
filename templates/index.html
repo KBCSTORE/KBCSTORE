@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Products</h2>
+<div class="row">
+  {% for p in products %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>{{ p.name }}</h5>
+        <p>LKR {{ p.price }}</p>
+        <a href="{{ url_for('checkout') }}" class="btn btn-primary">Buy Now</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
